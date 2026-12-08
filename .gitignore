@@ -46,6 +46,8 @@ app.*.map.json
 
 # Local secrets / dart-defines (never commit)
 dart_defines.dev.json
+dart_defines.prod.json
 .env
 .env.*
 !.env.example
+.secrets/

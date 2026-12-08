@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -47,10 +48,14 @@ class AuthRepository {
   /// google_sign_in v7: `initialize` must be called exactly once and awaited
   /// before any other method — гарантируем это лениво здесь.
   Future<void> _ensureGoogleInitialized() {
+    final config = AppConfig.current;
     return _googleInitFuture ??= GoogleSignIn.instance.initialize(
-      serverClientId: AppConfig.googleServerClientId.isEmpty
-          ? null
-          : AppConfig.googleServerClientId,
+      // clientId нужен только iOS; на Android клиент определяется по
+      // package name + SHA-1 в Google Cloud.
+      clientId: defaultTargetPlatform == TargetPlatform.iOS
+          ? config.googleIosClientId
+          : null,
+      serverClientId: config.googleServerClientId,
     );
   }
 
@@ -80,6 +85,33 @@ class AuthRepository {
     );
   }
 
+  /// Вход по email и паролю.
+  Future<void> signInWithEmail({
+    required String email,
+    required String password,
+  }) async {
+    await _client.auth.signInWithPassword(email: email, password: password);
+  }
+
+  /// Регистрация по email и паролю. Подтверждение email в Supabase выключено,
+  /// поэтому сессия приходит сразу. Если её нет — в проекте включили
+  /// «Confirm email», и войти без письма не получится.
+  Future<void> signUpWithEmail({
+    required String email,
+    required String password,
+  }) async {
+    final response = await _client.auth.signUp(
+      email: email,
+      password: password,
+    );
+    if (response.session == null) {
+      throw const AuthException(
+        'Email confirmation is required',
+        code: 'email_not_confirmed',
+      );
+    }
+  }
+
   /// AUTH-05
   Future<void> signOut() async {
     await _client.auth.signOut();
@@ -98,7 +130,9 @@ class AuthRepository {
     const charset =
         '0123456789ABCDEFGHIJKLMNOPQRSTUVXYZabcdefghijklmnopqrstuvwxyz-._';
     final random = Random.secure();
-    return List.generate(length, (_) => charset[random.nextInt(charset.length)])
-        .join();
+    return List.generate(
+      length,
+      (_) => charset[random.nextInt(charset.length)],
+    ).join();
   }
 }

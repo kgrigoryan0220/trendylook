@@ -56,13 +56,11 @@
 Пример команд после настройки signing:
 
 ```bash
-flutter build ipa \
-  --dart-define=REVENUECAT_API_KEY_IOS=appl_... \
-  --dart-define=GOOGLE_SERVER_CLIENT_ID=...
+flutter build ipa --release -t lib/main_prod.dart \
+  --dart-define-from-file=dart_defines.prod.json
 
-flutter build appbundle \
-  --dart-define=REVENUECAT_API_KEY_ANDROID=goog_... \
-  --dart-define=GOOGLE_SERVER_CLIENT_ID=...
+flutter build appbundle --release -t lib/main_prod.dart \
+  --dart-define-from-file=dart_defines.prod.json
 ```
 
 ---
@@ -94,7 +92,7 @@ Product IDs должны **совпадать** в коде, сторах и RC:
 - [ ] RevenueCat: apps iOS + Android, entitlement (напр. `pro`), Current Offering с двумя packages
 - [ ] Связать RC ↔ App Store Connect / Google Play (Shared Secret / Service Account)
 - [ ] Webhook URL:  
-  `https://jilreygcmqhemhsmetqd.supabase.co/functions/v1/revenuecat-webhook`  
+  `https://tkmvlmiwcxmfostrdssp.supabase.co/functions/v1/revenuecat-webhook`  
   Authorization: `Bearer <REVENUECAT_WEBHOOK_SECRET>`
 - [ ] Supabase secret: `REVENUECAT_WEBHOOK_SECRET`
 - [ ] Release-сборки с `--dart-define=REVENUECAT_API_KEY_IOS/ANDROID=...`
@@ -115,11 +113,11 @@ Product IDs должны **совпадать** в коде, сторах и RC:
 
 ### Google Sign-In
 
-- [ ] OAuth clients в Google Cloud: **Web** + **iOS** + **Android**
+- [x] OAuth clients в Google Cloud (`trendylook-dev` / `trendylook-prod`): **Web** + **iOS**; экран согласия In production
+- [ ] OAuth client **Android** в обоих проектах
 - [ ] Android: SHA-1 **release** keystore добавлен в Google Cloud Console
-- [ ] `--dart-define=GOOGLE_SERVER_CLIENT_ID=<Web Client ID>` в release build  
-  (для debug см. `IOS_RUN.md`)
-- [ ] Supabase Auth: Google provider включён; для iOS — Skip nonce check (см. `IOS_RUN.md`)
+- [x] Web/iOS Client ID по окружениям зашиты в `AppConfig`
+- [x] Supabase Auth dev/prod: Google provider с новыми Client IDs, Skip nonce check
 
 ---
 
@@ -147,7 +145,6 @@ Product IDs должны **совпадать** в коде, сторах и RC:
 |--------|------------|
 | `REVENUECAT_API_KEY_IOS` | да (iOS), боевой `appl_…` — в release дефолта нет, без него покупки выключены |
 | `REVENUECAT_API_KEY_ANDROID` | да (Android), боевой `goog_…` — в release дефолта нет |
-| `GOOGLE_SERVER_CLIENT_ID` | нет — Web Client ID уже default в `AppConfig` |
 | `SENTRY_DSN` | опционально |
 | `POSTHOG_API_KEY` | **да** для prod analytics (EU) — см. [`POSTHOG.md`](POSTHOG.md) |
 | `POSTHOG_HOST` | `https://eu.i.posthog.com` (default в AppConfig; явно в CI) |

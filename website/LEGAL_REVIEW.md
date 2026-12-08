@@ -18,8 +18,8 @@ or with the other document · **UNCLEAR** = covered, but vague or hedged.
    soft delete (`soft_delete_check` sets `deleted_at`): the row and the photo stay until the account is deleted.
 2. **Resolved: contact email.** The site's `SUPPORT_EMAIL` is now `trendylook2026@outlook.com`, the same as in both
    documents.
-3. **Template leftovers** visible to users: the "(Optional: If you prefer arbitration…)" note in Terms §17.3 and the
-   internal "must match this Policy" note in Privacy §16.
+3. **Resolved (Dec 8, 2026): template leftovers** removed from Terms §17.3 and Privacy §16. Email + password sign-in
+   added to Privacy §3.1/§10 and Terms §4.1/§4.2.
 4. **MISSING: what happens after cancellation** (Pro stays until the end of the paid period, then the account returns to
    the free tier).
 5. **UNCLEAR: "if enabled" hedges** on PostHog and Sentry, while the brief lists both as used. The PostHog region (EU)

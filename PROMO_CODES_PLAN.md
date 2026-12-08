@@ -121,8 +121,7 @@ flowchart LR
        "--dart-define=SUPABASE_URL=https://<staging-ref>.supabase.co",
        "--dart-define=SUPABASE_ANON_KEY=<staging-anon-key>",
        "--dart-define=REVENUECAT_API_KEY_IOS=appl_staging_...",
-       "--dart-define=REVENUECAT_API_KEY_ANDROID=goog_staging_...",
-       "--dart-define=GOOGLE_SERVER_CLIENT_ID=..."
+       "--dart-define=REVENUECAT_API_KEY_ANDROID=goog_staging_..."
      ]
    }
    ```

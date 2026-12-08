@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Trendy Look (dev)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_dev.dart",
+      "toolArgs": [
+        "--dart-define-from-file=dart_defines.dev.json"
+      ]
+    },
+    {
+      "name": "Trendy Look (prod)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main_prod.dart",
+      "toolArgs": [
+        "--dart-define-from-file=dart_defines.prod.json"
+      ]
+    }
+  ]
+}

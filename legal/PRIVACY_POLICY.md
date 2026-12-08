@@ -2,7 +2,7 @@
 
 **Trendy Look** mobile application  
 **Effective date:** September 10, 2026  
-**Last updated:** September 10, 2026
+**Last updated:** December 8, 2026
 
 ---
 
@@ -38,7 +38,8 @@ This Policy does **not** apply to third-party websites or services you may acces
 
 | Data | Purpose |
 |------|---------|
-| **Account identifiers** | Email address and user ID when you sign in with Apple or Google |
+| **Account identifiers** | Email address and user ID when you create an account with email and password, or sign in with Apple or Google |
+| **Password** | If you register with email, your password is stored by our authentication provider (Supabase Auth) only as a salted one-way hash. We never see or store it in plain text |
 | **Profile information** | Display name and profile photo/avatar URL supplied by Apple/Google (if you choose to share them) |
 | **Outfit photos** | Photos you capture or select from your gallery to analyze your look |
 | **Language preference** | App language / locale you select |
@@ -185,7 +186,7 @@ We use industry-standard measures including:
 - row-level security and access controls in our database;
 - rate limiting on analysis requests.
 
-No method of transmission or storage is 100% secure. Please use a strong Apple/Google account and keep your device secure.
+No method of transmission or storage is 100% secure. If you sign in with email, use a strong password that you don't use elsewhere. Keep your Apple/Google account and your device secure.
 
 ---
 
@@ -253,7 +254,7 @@ Email: **trendylook2026@outlook.com**
 
 ## 16. Additional Disclosures for Google Play
 
-Google Play's **Data safety** section must match this Policy. Key points:
+Summary of our data practices for the Google Play **Data safety** section:
 
 - **Data collected:** email, photos, app activity, crash logs, device IDs (via analytics/crash tools), purchase history.
 - **Data shared:** with service providers listed in Section 7.

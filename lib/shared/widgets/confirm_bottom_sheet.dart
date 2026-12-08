@@ -11,6 +11,8 @@ Future<bool> showConfirmBottomSheet(
   required String confirmLabel,
   String? message,
   String? cancelLabel,
+  String? linkLabel,
+  VoidCallback? onLink,
 }) async {
   final result = await showModalBottomSheet<bool>(
     context: context,
@@ -48,7 +50,12 @@ Future<bool> showConfirmBottomSheet(
                   style: const TextStyle(color: AppColors.textSecondary, fontSize: 13.5),
                 ),
               ],
-              const SizedBox(height: 20),
+              if (linkLabel != null && onLink != null)
+                TextButton(
+                  onPressed: onLink,
+                  child: Text(linkLabel),
+                ),
+              const SizedBox(height: 12),
               Row(
                 children: [
                   Expanded(

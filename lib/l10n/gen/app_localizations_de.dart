@@ -69,6 +69,21 @@ class AppLocalizationsDe extends AppLocalizations {
       'Mit der Fortsetzung stimmst du den Nutzungsbedingungen und der Datenschutzerklärung zu';
 
   @override
+  String get authTermsLead => 'Mit der Fortsetzung stimmst du den ';
+
+  @override
+  String get authTermsLink => 'Nutzungsbedingungen';
+
+  @override
+  String get authTermsAnd => ' und der ';
+
+  @override
+  String get authPrivacyLink => 'Datenschutzerklärung';
+
+  @override
+  String get authTermsTail => ' zu';
+
+  @override
   String get authAppleButton => 'Mit Apple anmelden';
 
   @override
@@ -78,6 +93,83 @@ class AppLocalizationsDe extends AppLocalizations {
   String authSignInError(String error) {
     return 'Anmeldung fehlgeschlagen: $error';
   }
+
+  @override
+  String get authOr => 'oder';
+
+  @override
+  String get authEmailButton => 'Mit E-Mail fortfahren';
+
+  @override
+  String get authEmailTitleSignIn => 'Mit E-Mail anmelden';
+
+  @override
+  String get authEmailTitleSignUp => 'Konto erstellen';
+
+  @override
+  String get authEmailTabSignIn => 'Anmelden';
+
+  @override
+  String get authEmailTabSignUp => 'Registrieren';
+
+  @override
+  String get authEmailLabel => 'E-Mail';
+
+  @override
+  String get authPasswordLabel => 'Passwort';
+
+  @override
+  String authPasswordHintSignUp(int count) {
+    return 'Mindestens $count Zeichen';
+  }
+
+  @override
+  String get authShowPassword => 'Passwort anzeigen';
+
+  @override
+  String get authHidePassword => 'Passwort verbergen';
+
+  @override
+  String get authEmailSubmitSignIn => 'Anmelden';
+
+  @override
+  String get authEmailSubmitSignUp => 'Konto erstellen';
+
+  @override
+  String get authEmailErrorInvalidEmail =>
+      'Gib eine gültige E-Mail-Adresse ein';
+
+  @override
+  String get authEmailErrorPasswordEmpty => 'Gib dein Passwort ein';
+
+  @override
+  String authEmailErrorPasswordShort(int count) {
+    return 'Das Passwort muss mindestens $count Zeichen haben';
+  }
+
+  @override
+  String get authEmailErrorInvalidCredentials =>
+      'E-Mail oder Passwort ist falsch';
+
+  @override
+  String get authEmailErrorAlreadyRegistered =>
+      'Diese E-Mail ist bereits registriert. Melde dich stattdessen an.';
+
+  @override
+  String get authEmailErrorWeakPassword =>
+      'Dieses Passwort ist zu schwach. Versuch ein längeres.';
+
+  @override
+  String get authEmailErrorConfirmationRequired =>
+      'Registrierung konnte nicht abgeschlossen werden. Versuch es später erneut.';
+
+  @override
+  String get authEmailErrorNetwork =>
+      'Keine Verbindung. Prüfe dein Internet und versuch es erneut.';
+
+  @override
+  String get authEmailErrorUnknown =>
+      'Etwas ist schiefgelaufen. Versuch es erneut.';
 
   @override
   String get homeTitle => 'Start';
@@ -260,11 +352,27 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deleteAccountConfirmMessage =>
-      'Alle Fotos, der Verlauf und Kontodaten werden gelöscht. Dies kann nicht rückgängig gemacht werden.';
+      'Alle Fotos, der Verlauf und Kontodaten werden gelöscht. Dies kann nicht rückgängig gemacht werden. Ein aktives Abo wird nicht automatisch gekündigt — kündige es in den Apple-ID-Einstellungen.';
 
   @override
   String get deleteAccountError =>
       'Konto konnte nicht gelöscht werden. Bitte versuche es erneut oder kontaktiere den Support.';
+
+  @override
+  String get manageSubscription => 'Abo verwalten';
+
+  @override
+  String get linkOpenError => 'Link konnte nicht geöffnet werden';
+
+  @override
+  String get aiConsentTitle => 'Dieses Foto an OpenAI senden?';
+
+  @override
+  String get aiConsentMessage =>
+      'Dein Foto wird an OpenAI gesendet, um das Outfit zu analysieren. Es wird nicht zum Trainieren von Modellen verwendet.';
+
+  @override
+  String get aiConsentAllow => 'Erlauben';
 
   @override
   String get languagePickerTitle => 'Sprache wählen';

@@ -15,6 +15,7 @@ import '../../../shared/widgets/history_masonry_card.dart';
 import '../../../shared/widgets/history_top_fade.dart';
 import '../../../shared/widgets/primary_button.dart';
 import '../../../shared/widgets/secondary_button.dart';
+import '../../check/presentation/ai_photo_consent.dart';
 import '../../check/presentation/check_flow_controller.dart';
 import 'home_history_controller.dart';
 
@@ -106,21 +107,24 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     return billing?.isPro == true || (billing?.freeChecksLeft ?? 0) > 0;
   }
 
-  Future<void> _startCamera() async {
+  Future<bool> _allowCheck() async {
     if (!await _canCheck()) {
       if (mounted) context.push('/paywall?trigger=limit_reached');
-      return;
+      return false;
     }
+    if (!mounted) return false;
+    return ensureAiPhotoConsent(context);
+  }
+
+  Future<void> _startCamera() async {
+    if (!await _allowCheck() || !mounted) return;
     ref.read(checkFlowControllerProvider.notifier).reset();
     ref.read(analyticsServiceProvider).track('check_started', {'source': 'camera'});
     if (mounted) context.push('/check/camera');
   }
 
   Future<void> _startGallery() async {
-    if (!await _canCheck()) {
-      if (mounted) context.push('/paywall?trigger=limit_reached');
-      return;
-    }
+    if (!await _allowCheck() || !mounted) return;
     final picked = await ImagePicker().pickImage(source: ImageSource.gallery);
     if (picked == null) return;
     ref.read(checkFlowControllerProvider.notifier).setPhoto(File(picked.path));

@@ -6,9 +6,16 @@ go_router) + Supabase. См. `TECH_SPEC_v1.2.md` — основной источ
 
 ## Supabase
 
-Проект: `trendylook` (`jilreygcmqhemhsmetqd`, eu-central-1).
+Два проекта в eu-central-1:
 
-Развёрнуто через Supabase MCP:
+| | Dev | Prod |
+|---|---|---|
+| Проект | `jilreygcmqhemhsmetqd` | `tkmvlmiwcxmfostrdssp` |
+| Точка входа | `lib/main_dev.dart` | `lib/main_prod.dart` |
+| База | текущие пользователи и проверки | пустой прод |
+| Покупки | RevenueCat Test Store | боевые `appl_` / `goog_` |
+
+На dev-проекте развёрнуто:
 - Миграции — `supabase/migrations/` (schema, RLS, storage policies, триггер
   автосоздания профиля, pg_cron грейс-период).
 - Edge Functions — `supabase/functions/` (`analyze-look`, `revenuecat-webhook`,
@@ -35,12 +42,13 @@ Supabase Dashboard → Project Settings → Edge Functions → Secrets:
    Apple (Services ID, Team ID, Key ID, private key) и Google (OAuth client).
 2. RevenueCat: создать проект, продукты `weekly_unlimited` / `halfyear_unlimited`,
    привязать App Store Connect / Google Play. Webhook →
-   `https://jilreygcmqhemhsmetqd.supabase.co/functions/v1/revenuecat-webhook`
-   с тем же секретом, что и `REVENUECAT_WEBHOOK_SECRET`.
-3. Google Sign-In на Android нуждается в `GOOGLE_SERVER_CLIENT_ID` (Web
-   application OAuth client id из Google Cloud Console). На iOS дополнительно
-   нужно добавить `REVERSED_CLIENT_ID` в `CFBundleURLTypes` в
-   `ios/Runner/Info.plist` (там уже есть схема `trendylook`, добавьте вторую).
+   dev: `https://jilreygcmqhemhsmetqd.supabase.co/functions/v1/revenuecat-webhook`  
+   prod: `https://tkmvlmiwcxmfostrdssp.supabase.co/functions/v1/revenuecat-webhook`  
+   У каждого проекта свой `REVENUECAT_WEBHOOK_SECRET`, и тот же секрет задаётся в его вебхуке RevenueCat.
+3. Google Sign-In: проекты Google Cloud `trendylook-dev` / `trendylook-prod`.
+   Web и iOS Client ID каждого окружения — в `AppConfig`, reversed iOS Client ID
+   обоих — в `CFBundleURLSchemes` `ios/Runner/Info.plist`. Для Android нужен
+   отдельный Android OAuth client (package name + SHA-1) в каждом проекте.
 4. Sign In with Apple: в Xcode (Runner target → Signing & Capabilities) с
    реальным Apple Developer Team добавить capability «Sign In with Apple» —
    без своего Team ID Xcode не создаст это автоматически.
@@ -49,26 +57,34 @@ Supabase Dashboard → Project Settings → Edge Functions → Secrets:
 
 ```bash
 flutter pub get
-flutter run
+flutter run -t lib/main_dev.dart
 ```
 
-Для debug-запуска флаги не нужны: в `lib/core/config/app_config.dart` зашиты
-значения по умолчанию — Supabase URL/publishable key, Google Web Client ID и
-тестовый ключ RevenueCat Test Store (только debug/profile; это не секреты —
-все они предназначены для клиента). Покупки в Test Store ненастоящие.
+`flutter run` без `-t` тоже открывает dev (`lib/main.dart` вызывает `main_dev`).
+В dev зашиты Supabase URL/publishable key проекта `jilreygcmqhemhsmetqd`,
+Google Web Client ID и тестовый ключ RevenueCat Test Store. Покупки в Test
+Store ненастоящие.
 
 Опционально (локальный `dart_defines.dev.json` в `.gitignore`):
 `POSTHOG_API_KEY`, `SENTRY_DSN` — без них аналитика и крэш-репортинг no-op.
-PostHog: см. [`POSTHOG.md`](POSTHOG.md).
+PostHog: см. [`POSTHOG.md`](POSTHOG.md). Конфиг запуска в `.vscode/launch.json`
+этот файл уже подключает.
 
 ```bash
-flutter run --dart-define-from-file=dart_defines.dev.json
+flutter run -t lib/main_dev.dart --dart-define-from-file=dart_defines.dev.json
 ```
 
-Release-сборки обязательно получают боевые ключи RevenueCat
-(`REVENUECAT_API_KEY_IOS=appl_…`, `REVENUECAT_API_KEY_ANDROID=goog_…`) — в release
-тестового ключа по умолчанию нет, без них покупки выключены.
+Prod — отдельный проект `tkmvlmiwcxmfostrdssp`. Скопируй
+`dart_defines.prod.example.json` в `dart_defines.prod.json` (файл в
+`.gitignore`) и вставь publishable key из Supabase → Project Settings → API,
+плюс боевые ключи RevenueCat (`appl_…` / `goog_…`). Без publishable key
+prod-сборка не стартует. Без ключей RevenueCat покупки выключены.
 См. [`STORE_RELEASE_CHECKLIST.md`](STORE_RELEASE_CHECKLIST.md).
+
+```bash
+flutter run -t lib/main_prod.dart --dart-define-from-file=dart_defines.prod.json
+flutter build ipa --release -t lib/main_prod.dart --dart-define-from-file=dart_defines.prod.json
+```
 
 ### Проверка
 

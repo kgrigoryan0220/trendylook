@@ -7,6 +7,7 @@ import '../../../shared/providers/billing_provider.dart';
 import '../../history/presentation/history_controller.dart';
 import '../../home/presentation/home_history_controller.dart';
 import '../../share/presentation/share_target.dart';
+import 'ai_photo_consent.dart';
 import 'check_flow_controller.dart';
 import 'result_view.dart';
 
@@ -45,6 +46,8 @@ class CheckResultScreen extends ConsumerWidget {
         final billing = ref.read(billingControllerProvider).valueOrNull;
         final canCheck = billing?.isPro == true || (billing?.freeChecksLeft ?? 0) > 0;
         if (canCheck) {
+          if (!context.mounted) return;
+          if (!await ensureAiPhotoConsent(context) || !context.mounted) return;
           ref.read(checkFlowControllerProvider.notifier).reset();
           _reloadHistory(ref);
           context.go('/check/camera');

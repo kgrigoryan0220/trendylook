@@ -3,17 +3,17 @@
 Project: **278024** (EU Cloud)  
 Dashboard: https://eu.posthog.com/project/278024  
 Ingestion host: `https://eu.i.posthog.com`  
-Local key file: `dart_defines.dev.json` (gitignored)
+Local key files (gitignored): `dart_defines.dev.json` для dev, `dart_defines.prod.json` для prod.
 
 ## Run / build with analytics
 
 ```bash
-# Debug
-flutter run --dart-define-from-file=dart_defines.dev.json
+# Dev
+flutter run -t lib/main_dev.dart --dart-define-from-file=dart_defines.dev.json
 
-# Release (CI / local)
-flutter build ipa --dart-define-from-file=dart_defines.dev.json
-flutter build appbundle --dart-define-from-file=dart_defines.dev.json
+# Prod
+flutter build ipa --release -t lib/main_prod.dart --dart-define-from-file=dart_defines.prod.json
+flutter build appbundle --release -t lib/main_prod.dart --dart-define-from-file=dart_defines.prod.json
 ```
 
 Required defines:

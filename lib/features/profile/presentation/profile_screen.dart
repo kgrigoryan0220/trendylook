@@ -4,9 +4,11 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../core/analytics/analytics_service.dart';
+import '../../../core/constants/app_constants.dart';
 import '../../../core/l10n/locale_controller.dart';
 import '../../../core/supabase/supabase_providers.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/utils/open_external_url.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../../../shared/providers/billing_provider.dart';
 import '../../../shared/widgets/confirm_bottom_sheet.dart';
@@ -346,18 +348,22 @@ class _SettingsList extends ConsumerWidget {
       child: Column(
         children: [
           _SettingsRow(
-            label: l10n.notifications,
-            trailing: Text(l10n.comingSoon,
-                style: const TextStyle(color: AppColors.textSecondary, fontSize: 12)),
-          ),
-          _SettingsRow(
             label: l10n.language,
             trailing: Text(languageLabel, style: const TextStyle(color: AppColors.textSecondary)),
             onTap: () => _showLanguagePicker(context, ref),
           ),
-          _SettingsRow(label: l10n.support),
-          _SettingsRow(label: l10n.privacyPolicy),
-          _SettingsRow(label: l10n.termsOfService),
+          _SettingsRow(
+            label: l10n.support,
+            onTap: () => openExternalUrl(context, AppConstants.supportEmailUrl),
+          ),
+          _SettingsRow(
+            label: l10n.privacyPolicy,
+            onTap: () => openExternalUrl(context, AppConstants.privacyPolicyUrl),
+          ),
+          _SettingsRow(
+            label: l10n.termsOfService,
+            onTap: () => openExternalUrl(context, AppConstants.termsOfUseUrl),
+          ),
         ],
       ),
     );
@@ -452,6 +458,8 @@ class _DeleteAccountButtonState extends ConsumerState<_DeleteAccountButton> {
       message: l10n.deleteAccountConfirmMessage,
       confirmLabel: l10n.deleteAccount,
       cancelLabel: l10n.cancel,
+      linkLabel: l10n.manageSubscription,
+      onLink: () => openExternalUrl(context, AppConstants.appleSubscriptionsUrl),
     );
     if (!confirmed || !mounted) return;
 

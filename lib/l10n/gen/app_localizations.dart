@@ -216,6 +216,36 @@ abstract class AppLocalizations {
   /// **'By continuing, you agree to the Terms and Privacy Policy'**
   String get authTerms;
 
+  /// No description provided for @authTermsLead.
+  ///
+  /// In en, this message translates to:
+  /// **'By continuing, you agree to the '**
+  String get authTermsLead;
+
+  /// No description provided for @authTermsLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms'**
+  String get authTermsLink;
+
+  /// No description provided for @authTermsAnd.
+  ///
+  /// In en, this message translates to:
+  /// **' and '**
+  String get authTermsAnd;
+
+  /// No description provided for @authPrivacyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get authPrivacyLink;
+
+  /// No description provided for @authTermsTail.
+  ///
+  /// In en, this message translates to:
+  /// **''**
+  String get authTermsTail;
+
   /// No description provided for @authAppleButton.
   ///
   /// In en, this message translates to:
@@ -233,6 +263,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t sign in: {error}'**
   String authSignInError(String error);
+
+  /// No description provided for @authOr.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get authOr;
+
+  /// No description provided for @authEmailButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with email'**
+  String get authEmailButton;
+
+  /// No description provided for @authEmailTitleSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with email'**
+  String get authEmailTitleSignIn;
+
+  /// No description provided for @authEmailTitleSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account'**
+  String get authEmailTitleSignUp;
+
+  /// No description provided for @authEmailTabSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get authEmailTabSignIn;
+
+  /// No description provided for @authEmailTabSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up'**
+  String get authEmailTabSignUp;
+
+  /// No description provided for @authEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get authEmailLabel;
+
+  /// No description provided for @authPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authPasswordLabel;
+
+  /// No description provided for @authPasswordHintSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'At least {count} characters'**
+  String authPasswordHintSignUp(int count);
+
+  /// No description provided for @authShowPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get authShowPassword;
+
+  /// No description provided for @authHidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get authHidePassword;
+
+  /// No description provided for @authEmailSubmitSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get authEmailSubmitSignIn;
+
+  /// No description provided for @authEmailSubmitSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get authEmailSubmitSignUp;
+
+  /// No description provided for @authEmailErrorInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email'**
+  String get authEmailErrorInvalidEmail;
+
+  /// No description provided for @authEmailErrorPasswordEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get authEmailErrorPasswordEmpty;
+
+  /// No description provided for @authEmailErrorPasswordShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least {count} characters'**
+  String authEmailErrorPasswordShort(int count);
+
+  /// No description provided for @authEmailErrorInvalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong email or password'**
+  String get authEmailErrorInvalidCredentials;
+
+  /// No description provided for @authEmailErrorAlreadyRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'This email is already registered. Sign in instead.'**
+  String get authEmailErrorAlreadyRegistered;
+
+  /// No description provided for @authEmailErrorWeakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'This password is too weak. Try a longer one.'**
+  String get authEmailErrorWeakPassword;
+
+  /// No description provided for @authEmailErrorConfirmationRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t finish sign-up. Please try again later.'**
+  String get authEmailErrorConfirmationRequired;
+
+  /// No description provided for @authEmailErrorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Check your internet and try again.'**
+  String get authEmailErrorNetwork;
+
+  /// No description provided for @authEmailErrorUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get authEmailErrorUnknown;
 
   /// No description provided for @homeTitle.
   ///
@@ -567,7 +729,7 @@ abstract class AppLocalizations {
   /// No description provided for @deleteAccountConfirmMessage.
   ///
   /// In en, this message translates to:
-  /// **'All your photos, check history, and account data will be removed. This cannot be undone.'**
+  /// **'All your photos, check history, and account data will be removed. This cannot be undone. An active subscription will not cancel automatically — cancel it in your Apple ID settings.'**
   String get deleteAccountConfirmMessage;
 
   /// No description provided for @deleteAccountError.
@@ -575,6 +737,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t delete your account. Please try again or contact support.'**
   String get deleteAccountError;
+
+  /// No description provided for @manageSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage subscription'**
+  String get manageSubscription;
+
+  /// No description provided for @linkOpenError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the link'**
+  String get linkOpenError;
+
+  /// No description provided for @aiConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send this photo to OpenAI?'**
+  String get aiConsentTitle;
+
+  /// No description provided for @aiConsentMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your photo will be sent to OpenAI to analyze the outfit. It is not used to train models.'**
+  String get aiConsentMessage;
+
+  /// No description provided for @aiConsentAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get aiConsentAllow;
 
   /// No description provided for @languagePickerTitle.
   ///

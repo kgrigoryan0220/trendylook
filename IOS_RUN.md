@@ -16,10 +16,9 @@
 
 ## Ключи и `--dart-define`
 
-Для debug-запуска флаги не нужны: в `lib/core/config/app_config.dart` уже зашиты значения по умолчанию —
-Google **Web** Client ID и тестовый ключ RevenueCat **Test Store** (`test_…`, ненастоящие покупки).
-Тестовый ключ подставляется только в debug/profile; в release его нет — туда передаются боевые
-`appl_…`/`goog_…` ключи (см. `STORE_RELEASE_CHECKLIST.md`).
+Dev-запуск идёт в `lib/main_dev.dart`: Google **Web** Client ID и тестовый ключ RevenueCat **Test Store**
+(`test_…`, ненастоящие покупки) уже в `AppConfig.dev`. Боевые `appl_…`/`goog_…` ключи — только в
+`lib/main_prod.dart` через `dart_defines.prod.json` (см. `STORE_RELEASE_CHECKLIST.md`).
 
 iOS Client ID уже прописан в `Info.plist` (`GIDClientID` + reversed URL scheme).
 
@@ -35,19 +34,19 @@ flutter devices
 
 open -a Simulator
 
-flutter run
+flutter run -t lib/main_dev.dart
 ```
 
 С аналитикой PostHog (если у тебя есть локальный `dart_defines.dev.json`):
 
 ```bash
-flutter run --dart-define-from-file=dart_defines.dev.json
+flutter run -t lib/main_dev.dart --dart-define-from-file=dart_defines.dev.json
 ```
 
 Если устройств несколько:
 
 ```bash
-flutter run -d <simulator_id>
+flutter run -t lib/main_dev.dart -d <simulator_id>
 ```
 
 На симуляторе: **Войти через Google** → выбрать аккаунт (при необходимости войти в Google через Safari).
@@ -64,7 +63,7 @@ flutter devices
 3. Запусти:
 
 ```bash
-flutter run -d <iphone_id> --device-timeout 60
+flutter run -t lib/main_dev.dart -d <iphone_id> --device-timeout 60
 ```
 
 `--device-timeout 60` нужен, если iPhone подключён по Wi-Fi — беспроводные устройства находятся дольше.
@@ -75,11 +74,11 @@ flutter run -d <iphone_id> --device-timeout 60
 
 | Тема | Детали |
 |---|---|
-| `GOOGLE_SERVER_CLIENT_ID` | **Web** Client ID; уже default в `AppConfig` |
-| `REVENUECAT_API_KEY_IOS/ANDROID` | В debug default — Test Store (`test_…`); в release передавать боевые `appl_…`/`goog_…` |
+| Google Sign-In | Web и iOS Client ID для dev/prod зашиты в `AppConfig` (проекты Google Cloud `trendylook-dev` / `trendylook-prod`) |
+| `REVENUECAT_API_KEY_IOS/ANDROID` | Dev (`main_dev.dart`) — Test Store (`test_…`). Prod — боевые `appl_…`/`goog_…` в `dart_defines.prod.json` |
 | `POSTHOG_API_KEY` | Project API Key (`phc_…`) в `dart_defines.dev.json` — без него аналитика no-op |
 | `POSTHOG_HOST` | EU Cloud: `https://eu.i.posthog.com` (уже default в `AppConfig` + в `dart_defines.dev.json`) |
-| iOS Client ID | Уже в `ios/Runner/Info.plist` |
+| iOS URL schemes | Reversed iOS Client ID обоих окружений — в `CFBundleURLSchemes` `ios/Runner/Info.plist` |
 | Signing Team | Обязателен для реального iPhone; для симулятора лучше тоже выставить |
 | Sign in with Apple | Отдельная настройка; для теста Google не нужна |
 

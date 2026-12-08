@@ -2,7 +2,7 @@
 
 **Trendy Look** mobile application  
 **Effective date:** September 10, 2026  
-**Last updated:** September 10, 2026
+**Last updated:** December 8, 2026
 
 ---
 
@@ -49,11 +49,11 @@ If you are under 18, you represent that you have permission from a parent or leg
 
 ### 4.1 Sign-in methods
 
-You may sign in using **Sign in with Apple** or **Google Sign-In**. We receive information permitted by those providers (such as email and name).
+You may create an account with your **email address and a password**, or sign in using **Sign in with Apple** or **Google Sign-In**. If you use Apple or Google, we receive the information those providers permit (such as email and name).
 
 ### 4.2 Account security
 
-You are responsible for maintaining the security of your Apple/Google account and device. Notify us immediately at trendylook2026@outlook.com if you suspect unauthorized access.
+You are responsible for keeping your password confidential and for maintaining the security of your Apple/Google account and device. Notify us immediately at trendylook2026@outlook.com if you suspect unauthorized access.
 
 ### 4.3 Accurate information
 
@@ -268,8 +268,6 @@ These Terms are governed by the laws of **Georgia**, without regard to conflict-
 ### 17.3 Courts / arbitration
 
 Any dispute not resolved informally shall be submitted to the **exclusive jurisdiction of the courts located in Tbilisi, Georgia**, unless mandatory consumer law in your country requires otherwise.
-
-*(Optional: If you prefer arbitration, replace this subsection with an arbitration clause reviewed by your lawyer.)*
 
 ---
 

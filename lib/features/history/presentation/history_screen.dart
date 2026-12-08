@@ -7,6 +7,7 @@ import '../../../l10n/gen/app_localizations.dart';
 import '../../../shared/widgets/confirm_bottom_sheet.dart';
 import '../../../shared/widgets/history_item_tile.dart';
 import '../../../shared/widgets/primary_button.dart';
+import '../../check/presentation/ai_photo_consent.dart';
 import '../../check/presentation/check_flow_controller.dart';
 import 'history_controller.dart';
 
@@ -20,6 +21,12 @@ class HistoryScreen extends ConsumerStatefulWidget {
 
 class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   final _scrollController = ScrollController();
+
+  Future<void> _startFirstCheck() async {
+    if (!await ensureAiPhotoConsent(context) || !mounted) return;
+    ref.read(checkFlowControllerProvider.notifier).reset();
+    context.push('/check/camera');
+  }
 
   @override
   void initState() {
@@ -55,10 +62,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         data: (data) {
           if (data.items.isEmpty) {
             return _EmptyHistory(
-              onStart: () {
-                ref.read(checkFlowControllerProvider.notifier).reset();
-                context.push('/check/camera');
-              },
+              onStart: _startFirstCheck,
             );
           }
 

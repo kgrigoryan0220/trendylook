@@ -16,4 +16,9 @@ class AppConstants {
   /// сторы: `https://trendylook.app/check/{id}` заработает только вместе с
   /// Universal Links (SHARE-04, v1.1), до тех пор это была бы 404.
   static const shareCardUrl = 'https://trendylook.app';
+
+  static const privacyPolicyUrl = 'https://trendylook.app/privacy';
+  static const termsOfUseUrl = 'https://trendylook.app/terms';
+  static const supportEmailUrl = 'mailto:trendylook2026@outlook.com';
+  static const appleSubscriptionsUrl = 'https://apps.apple.com/account/subscriptions';
 }

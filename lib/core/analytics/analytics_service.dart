@@ -10,13 +10,13 @@ import '../config/app_config.dart';
 class AnalyticsService {
   bool _initialized = false;
 
-  bool get _enabled => AppConfig.postHogApiKey.isNotEmpty;
+  bool get _enabled => AppConfig.current.postHogApiKey.isNotEmpty;
   bool get isEnabled => _enabled && _initialized;
 
   Future<void> init() async {
     if (!_enabled || _initialized) return;
-    final config = PostHogConfig(AppConfig.postHogApiKey)
-      ..host = AppConfig.postHogHost
+    final config = PostHogConfig(AppConfig.current.postHogApiKey)
+      ..host = AppConfig.current.postHogHost
       ..captureApplicationLifecycleEvents = true
       // Photo fashion app — do not record screen replay by default.
       ..sessionReplay = false;

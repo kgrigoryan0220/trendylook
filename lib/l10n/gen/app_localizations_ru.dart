@@ -67,6 +67,21 @@ class AppLocalizationsRu extends AppLocalizations {
       'Продолжая, ты соглашаешься с Условиями и Конфиденциальностью';
 
   @override
+  String get authTermsLead => 'Продолжая, ты соглашаешься с ';
+
+  @override
+  String get authTermsLink => 'Условиями';
+
+  @override
+  String get authTermsAnd => ' и ';
+
+  @override
+  String get authPrivacyLink => 'Конфиденциальностью';
+
+  @override
+  String get authTermsTail => '';
+
+  @override
   String get authAppleButton => 'Войти через Apple';
 
   @override
@@ -76,6 +91,81 @@ class AppLocalizationsRu extends AppLocalizations {
   String authSignInError(String error) {
     return 'Не получилось войти: $error';
   }
+
+  @override
+  String get authOr => 'или';
+
+  @override
+  String get authEmailButton => 'Продолжить с email';
+
+  @override
+  String get authEmailTitleSignIn => 'Вход по email';
+
+  @override
+  String get authEmailTitleSignUp => 'Регистрация';
+
+  @override
+  String get authEmailTabSignIn => 'Вход';
+
+  @override
+  String get authEmailTabSignUp => 'Регистрация';
+
+  @override
+  String get authEmailLabel => 'Email';
+
+  @override
+  String get authPasswordLabel => 'Пароль';
+
+  @override
+  String authPasswordHintSignUp(int count) {
+    return 'Не меньше $count символов';
+  }
+
+  @override
+  String get authShowPassword => 'Показать пароль';
+
+  @override
+  String get authHidePassword => 'Скрыть пароль';
+
+  @override
+  String get authEmailSubmitSignIn => 'Войти';
+
+  @override
+  String get authEmailSubmitSignUp => 'Зарегистрироваться';
+
+  @override
+  String get authEmailErrorInvalidEmail => 'Введите корректный email';
+
+  @override
+  String get authEmailErrorPasswordEmpty => 'Введите пароль';
+
+  @override
+  String authEmailErrorPasswordShort(int count) {
+    return 'Пароль должен быть не короче $count символов';
+  }
+
+  @override
+  String get authEmailErrorInvalidCredentials => 'Неверный email или пароль';
+
+  @override
+  String get authEmailErrorAlreadyRegistered =>
+      'Этот email уже зарегистрирован. Войдите в аккаунт.';
+
+  @override
+  String get authEmailErrorWeakPassword =>
+      'Слишком простой пароль. Попробуйте длиннее.';
+
+  @override
+  String get authEmailErrorConfirmationRequired =>
+      'Не получилось завершить регистрацию. Попробуйте позже.';
+
+  @override
+  String get authEmailErrorNetwork =>
+      'Нет соединения. Проверьте интернет и попробуйте снова.';
+
+  @override
+  String get authEmailErrorUnknown =>
+      'Что-то пошло не так. Попробуйте ещё раз.';
 
   @override
   String get homeTitle => 'Главная';
@@ -256,11 +346,27 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get deleteAccountConfirmMessage =>
-      'Все фото, история проверок и данные аккаунта будут удалены. Это действие нельзя отменить.';
+      'Все фото, история проверок и данные аккаунта будут удалены. Это действие нельзя отменить. Активная подписка не отменится автоматически — отмени её в настройках Apple ID.';
 
   @override
   String get deleteAccountError =>
       'Не получилось удалить аккаунт. Попробуй ещё раз или напиши в поддержку.';
+
+  @override
+  String get manageSubscription => 'Управление подпиской';
+
+  @override
+  String get linkOpenError => 'Не удалось открыть ссылку';
+
+  @override
+  String get aiConsentTitle => 'Отправить фото в OpenAI?';
+
+  @override
+  String get aiConsentMessage =>
+      'Фото будет отправлено в OpenAI для анализа образа и не используется для обучения моделей.';
+
+  @override
+  String get aiConsentAllow => 'Разрешить';
 
   @override
   String get languagePickerTitle => 'Выбери язык';

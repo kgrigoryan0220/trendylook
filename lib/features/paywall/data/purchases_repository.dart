@@ -7,8 +7,9 @@ import '../../../core/config/app_config.dart';
 
 /// PAY-02/06 (TECH_SPEC_v1.2.md 5.5, 6.2) — RevenueCat (purchases_flutter).
 ///
-/// Остаётся выключенным (`isConfigured == false`), пока не заданы
-/// REVENUECAT_API_KEY_IOS/ANDROID через --dart-define. Сам пейвол, выбор
+/// В dev ключ — RevenueCat Test Store из `AppConfig.dev`. В prod SDK
+/// выключен (`isConfigured == false`), пока в `dart_defines.prod.json` нет
+/// `REVENUECAT_API_KEY_IOS` / `REVENUECAT_API_KEY_ANDROID`. Сам пейвол, выбор
 /// пакета, покупку и restore рендерит RevenueCat (PaywallView), здесь —
 /// только жизненный цикл SDK и привязка app_user_id к Supabase user.id.
 class PurchasesRepository {
@@ -22,8 +23,8 @@ class PurchasesRepository {
 
   Future<void> init(String appUserId) async {
     final apiKey = Platform.isIOS
-        ? AppConfig.revenueCatApiKeyIos
-        : AppConfig.revenueCatApiKeyAndroid;
+        ? AppConfig.current.revenueCatApiKeyIos
+        : AppConfig.current.revenueCatApiKeyAndroid;
     if (apiKey.isEmpty) return;
 
     final locale = _uiLocale;
